@@ -43,7 +43,7 @@ class MainActivity : AppCompatActivity() {
             val item = ItemEstoque(nome, quantidade, preco)
             listaItens.add(item)
             var texto = "Itens no estoque: " + listaItens.size + "\n"
-        //texto = ""
+        texto = ""
         // Mostrar itens da lista
             var total = 0.0
             for(item in listaItens){
