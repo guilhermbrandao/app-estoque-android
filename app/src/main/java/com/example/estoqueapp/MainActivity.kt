@@ -36,20 +36,33 @@ class MainActivity : AppCompatActivity() {
         // Ao clicar no botão executar oque estiver entre as chaves (soma total)
         btnAdicionar.setOnClickListener {
             val nome = etNome.text.toString().trim()
-            val quantidade = etQuantidade.text.toString().toInt()
-            val preco = etPreco.text.toString().toDouble()
+            val quantidadeTexto = etQuantidade.text.toString()
+            val precoTexto = etPreco.text.toString()
 
-        //Adicionando itens na lista
-            val item = ItemEstoque(nome, quantidade, preco)
-            listaItens.add(item)
-            var texto = "Itens no estoque: " + listaItens.size + "\n"
-        texto = ""
-        // Mostrar itens da lista
+        // verificação de campo vazio
+            if (nome.isEmpty() || quantidadeTexto.isEmpty() || precoTexto.isEmpty()) {
+                tvAdicionado.text = "Preencha todos os campos!"
+
+            } else {
+                //Adicionando itens na lista
+                val quantidade = quantidadeTexto.toInt()
+                val preco = precoTexto.toDouble()
+
+                val item = ItemEstoque(nome, quantidade, preco)
+                listaItens.add(item)
+                var texto = "Itens no estoque: " + listaItens.size + "\n"
+
+                tvAdicionado.text = "Preencha todos os campos!"
+            }
+
+            // Mostrar itens da lista
             var total = 0.0
+            var texto = ""
             for(item in listaItens){
-                texto += "itens:" + item.nome + "\n"
-                        ", quantidade:" + item.quantidade +"\n"
-                        ", preço:" + item.preco + "\n"
+                texto += "Item: ${item.nome}\n"
+                texto += "Quantidade: ${item.quantidade}\n"
+                texto += "Preço: ${item.preco}\n\n"
+
                 total += item.quantidade * item.preco
             }
             texto += "Valor total do estoque é: $total"

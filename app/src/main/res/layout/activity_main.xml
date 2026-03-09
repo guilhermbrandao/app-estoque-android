@@ -42,7 +42,7 @@
 
     <Button
         android:id="@+id/btnAdicionar"
-        android:layout_width="wrap_content"
+        android:layout_width="120dp"
         android:layout_height="wrap_content"
         android:text="Adicionar"
         tools:layout_editor_absoluteX="150dp"
@@ -50,12 +50,11 @@
 
     <TextView
         android:id="@+id/tvAdicionado"
-        android:layout_width="wrap_content"
+        android:layout_width="14dp"
         android:layout_height="wrap_content"
         android:text=""
         tools:layout_editor_absoluteX="159dp"
         tools:layout_editor_absoluteY="539dp" />
-
 
 
 </LinearLayout>
